@@ -7,11 +7,14 @@ from mcp.server.fastmcp import FastMCP
 from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from typing import Optional
+from pathlib import Path
 import aiohttp
 import os
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from the script's directory
+script_dir = Path(__file__).parent.parent
+env_path = script_dir / ".env"
+load_dotenv(dotenv_path=env_path)
 
 # Global session to be managed by lifespan
 _session: Optional[aiohttp.ClientSession] = None
